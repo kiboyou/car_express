@@ -26,17 +26,35 @@ ul {
   list-style: none;
 }
 
+@media (max-width: 600px) {
+  body {
+    filter: blur(10rem); /* Vous pouvez ajuster l'intensité du flou */
+  }
+}
+
 @media (max-width: 75em) {
   *,
 body {
     margin: 0;
     padding: 0;
-    font-size: 62.5%;
+    font-size: 45%;
     font-family: "Sora", Arial, Helvetica, sans-serif;
     box-sizing: border-box;
-    font-weight: 700;
   }
 }
+
+@media (max-width: 50em) {
+  *,
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 32%;
+    font-family: "Sora", Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+  }
+}
+
+
 section.container {
   /**
     ** @param heigth (to define the heigth of the box)
@@ -62,7 +80,7 @@ section.container {
   font-weight: 700;
 }
 
-.delete, .admining, .modif, .add {
+.delete, .admining, .modif, .add{
   display: none;
   position: absolute;
   background-color: rgba(0, 0, 0, 0.5);

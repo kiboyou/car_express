@@ -13,12 +13,20 @@ const cancelDel = document.querySelector(".delete-cancel");
 const menu_option = document.querySelectorAll("ul a li");
 
 
+const voiture = document.querySelector("#voiture");
+const menu_voiture = document.querySelector("#menu-voiture");
+
+
+
+
+
 // MENU DE LA GAUCHE
 for (let i = 0; i < menu_option.length; i++) {
-  menu_option[i].addEventListener("click", function () {
+  menu_option[i].addEventListener("click", function (e) {
     let active = document.querySelector(".menu-select");
     active.classList.remove("menu-select");
     this.classList.add("menu-select");
+    console.log(e.target);
   });
 }
 
@@ -58,3 +66,29 @@ cancelDel.addEventListener("click", () => {
   warning.style.display = "none";
 });
 
+
+const menu_option_voiture = document.querySelectorAll("#menu-voiture a li");
+
+
+// MENU DE LA GAUCHE
+for (let i = 0; i < menu_option_voiture.length; i++) {
+  menu_option_voiture[i].addEventListener("click", function () {
+    menu_voiture.style.display = 'block'
+    let active = document.querySelector(".menu-select");
+    active.classList.remove("menu-select");
+    this.classList.add("menu-select");
+  });
+}
+
+
+
+// TOGGLE menu-voiture
+
+voiture.addEventListener("click", (e) => {
+  e.preventDefault();
+  if (menu_voiture.style.display == 'none') {
+    menu_voiture.style.display = 'block';
+  } else {
+    menu_voiture.style.display = 'none';
+  }
+});
